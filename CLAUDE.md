@@ -1,0 +1,20 @@
+@AGENTS.md
+
+# Claude-specific notes
+
+- The rules are in `AGENTS.md`, so Claude and Codex share one copy. Do not repeat them here.
+- The owner's cross-account memory is `D:\CLAUDE_SHARED_MEMORY` (project slug `angkor-trading-website`). Follow its
+  `CLAUDE.md`: check the project lock before writing, and update its status, tasks, changelog and handover files after
+  each meaningful task.
+- Start with `docs/PROJECT_HANDOVER.md` (whole project, one page) and `docs/NEXT_TASKS.md` (open work).
+- Do not build or run `test:api` / `test:mt5` in this folder while port 3010 or 3105 is running: they serve from the same `.next`.
+  Use a copy without `data/` and `.env.local`.
+- VPS: nobody but the owner runs anything there. Give steps from `mt5-connector/RUNBOOK-KH.md` (parts I and J) and wait for the output. Never say it was updated without it.
+- P&L proof: `node scripts/mt5-pilot.mjs reconcile`. Times: `node scripts/mt5-pilot.mjs timings`. Simulated passes are not broker evidence.
+- Two website roles: ADMIN (`/admin/login`) and USER (stored as `member`). The owner gives the role on the PC: `account admin <id>`. Never do it for them, and
+  never connect a role with MT5 demo or real.
+- Modes: `node scripts/mt5-pilot.mjs mode`. `production` and `real test|everyone` are the owner's decisions. Owner guide: `docs/OWNER_GUIDE-KH.md`.
+- Guests in the chart: `ATC_MARKET_PUBLIC`. Never set `confirmed` without the owner saying that Lirunex gave written permission.
+- Native chart: `docs/NATIVE_CHART_ARCHITECTURE.md` and `docs/MARKET_DATA_SETUP.md`. Its market data server is `npm run market` (3020). Build test
+  copies with `ATC_MARKET_PORT=3121`, so tests never reach the real one. Passing with the fixture is not proof of real prices.
+- The dev server is `atc-dev` (port 3000) in `.claude/launch.json`. The simulated MT5 preview is `atc-mt5-sim` (3105).
